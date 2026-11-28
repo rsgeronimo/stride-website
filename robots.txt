@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rsgeronimo.github.io/stride-website/sitemap.xml
