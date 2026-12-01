@@ -238,7 +238,7 @@ legend{padding:0;margin-bottom:10px}
     <div class="card" id="book">
       <h2>Request a booking</h2>
 
-      <form id="booking-form" action="[FORM-ENDPOINT-URL]" method="POST" novalidate>
+      <form id="booking-form" action="https://formsubmit.co/ajax/stan.geronimo@gmail.com" method="POST" novalidate>
         <div class="field">
           <label for="f-name">Full name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -295,6 +295,7 @@ legend{padding:0;margin-bottom:10px}
           <span>I agree that Stride may use these details to respond to my request.</span>
         </label>
         <input type="hidden" name="_subject" value="New booking request from the Stride website">
+        <input type="hidden" name="_template" value="table">
         <div class="field field--full">
           <button class="btn btn--block" type="submit">Send booking request</button>
         </div>
@@ -477,9 +478,19 @@ legend{padding:0;margin-bottom:10px}
     var button = form.querySelector("button[type=submit]");
     button.disabled = true;
     button.textContent = "Sending";
-    fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+    var data = new FormData(form);
+    var picked = [].map.call(form.querySelectorAll("input[name=services]:checked"), function (c) { return c.value; });
+    data.delete("services");
+    data.delete("website");
+    data.set("services", picked.join(", "));
+    data.set("_replyto", form.elements.email.value);
+    fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("Request failed");
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function (out) {
+        if (out && (out.success === false || out.success === "false")) throw new Error(out.message || "Not delivered");
         form.hidden = true;
         thanks.hidden = false;
         thanks.focus();
