@@ -149,11 +149,9 @@ legend{padding:0;margin-bottom:10px}
 /* destinations */
 .places{padding-top:clamp(24px,3vw,40px);padding-bottom:0;overflow:hidden}
 .places-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.pause{flex-shrink:0;min-height:40px;padding:0 16px;border:1px solid var(--field);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.pause:hover{border-color:var(--ink)}
 .marquee{margin-top:clamp(36px,4.5vw,60px)}
 .track{display:flex;width:max-content;animation:roll 80s linear infinite}
-.marquee:hover .track,.marquee:focus-within .track,.places.paused .track{animation-play-state:paused}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
 .set{display:flex;gap:16px;padding-right:16px}
 .place{position:relative;flex:0 0 auto;width:clamp(220px,23vw,290px);aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--ink)}
 .place img{width:100%;height:100%;object-fit:cover}
@@ -164,7 +162,7 @@ legend{padding:0;margin-bottom:10px}
 .credit{margin-top:18px;font-size:12px;line-height:1.5;color:var(--gray)}
 .credit a{color:inherit;text-underline-offset:3px}
 @keyframes roll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto;padding-bottom:8px}.set[aria-hidden]{display:none}.pause{display:none}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto;padding-bottom:8px}.set[aria-hidden]{display:none}}
 
 /* trusted by */
 .trusted{padding:clamp(48px,6vw,80px) 0}
@@ -336,7 +334,6 @@ legend{padding:0;margin-bottom:10px}
       <p class="eyebrow">Destinations</p>
       <h2 id="places-title" class="display">Where we can take you</h2>
     </div>
-    <button class="pause" type="button" aria-pressed="false" aria-controls="places-track">Pause</button>
   </div>
   <div class="marquee">
     <div class="track" id="places-track">
@@ -494,12 +491,6 @@ legend{padding:0;margin-bottom:10px}
     var sets = places.querySelectorAll(".set");
     sets[1].innerHTML = sets[0].innerHTML;
     sets[1].querySelectorAll("img").forEach(function (im) { im.alt = ""; });
-    var pb = places.querySelector(".pause");
-    pb.addEventListener("click", function () {
-      var on = places.classList.toggle("paused");
-      pb.setAttribute("aria-pressed", on ? "true" : "false");
-      pb.textContent = on ? "Play" : "Pause";
-    });
   }
 
   var items = document.querySelectorAll(".reveal");
