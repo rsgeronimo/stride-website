@@ -161,10 +161,8 @@ legend{padding:0;margin-bottom:10px}
 .place .cat{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.86}
 .place strong{font-family:var(--head);font-size:1.2rem;line-height:1.2;font-weight:600;letter-spacing:-0.02em}
 .place .loc{font-size:14px;opacity:.86}
-.place--text{background:radial-gradient(130% 90% at 85% 0%,#2A3430 0%,var(--ink) 62%)}
-.place--text .cap{inset:0;justify-content:flex-end;background:none}
-.place--text .cat{color:var(--lime);opacity:1}
-.place--text strong{font-size:1.55rem}
+.credit{margin-top:18px;font-size:12px;line-height:1.5;color:var(--gray)}
+.credit a{color:inherit;text-underline-offset:3px}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto;padding-bottom:8px}.set[aria-hidden]{display:none}.pause{display:none}}
 
@@ -344,11 +342,11 @@ legend{padding:0;margin-bottom:10px}
     <div class="track" id="places-track">
       <ul class="set">
         <li class="place"><img src="assets/places/naia.webp" alt="Airliner on the runway at NAIA at sunset" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Airport</span><strong>NAIA</strong><span class="loc">Pasay City</span></div></li>
-        <li class="place place--text"><div class="cap"><span class="cat">Resort and casino</span><strong>Solaire Resort</strong><span class="loc">Entertainment City, Parañaque</span></div></li>
+        <li class="place"><img src="assets/places/solaire.webp" alt="Glass chandelier in the lobby of Solaire Resort" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Resort and casino</span><strong>Solaire Resort</strong><span class="loc">Entertainment City, Parañaque</span></div></li>
         <li class="place"><img src="assets/places/clark.webp" alt="Hot air balloons at sunrise in Clark" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Freeport and airport</span><strong>Clark</strong><span class="loc">Pampanga</span></div></li>
-        <li class="place place--text"><div class="cap"><span class="cat">Resort and casino</span><strong>Okada Manila</strong><span class="loc">Entertainment City, Parañaque</span></div></li>
+        <li class="place"><img src="assets/places/okada.webp" alt="Okada Manila resort seen from the road" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Resort and casino</span><strong>Okada Manila</strong><span class="loc">Entertainment City, Parañaque</span></div></li>
         <li class="place"><img src="assets/places/tagaytay.webp" alt="Taal Volcano and Taal Lake seen from Tagaytay" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Taal Lake view</span><strong>Tagaytay</strong><span class="loc">Cavite</span></div></li>
-        <li class="place place--text"><div class="cap"><span class="cat">Resort and casino</span><strong>City of Dreams Manila</strong><span class="loc">Entertainment City, Parañaque</span></div></li>
+        <li class="place"><img src="assets/places/city-of-dreams.webp" alt="Gold glass facade of City of Dreams Manila" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Resort and casino</span><strong>City of Dreams Manila</strong><span class="loc">Entertainment City, Parañaque</span></div></li>
         <li class="place"><img src="assets/places/subic.webp" alt="Beach on Subic Bay at dusk" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Freeport and beaches</span><strong>Subic Bay</strong><span class="loc">Zambales</span></div></li>
         <li class="place"><img src="assets/places/nasugbu.webp" alt="Stone columns above the sea on Fortune Island, Nasugbu" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Beaches</span><strong>Nasugbu</strong><span class="loc">Batangas</span></div></li>
         <li class="place"><img src="assets/places/baguio.webp" alt="Houses among pine trees on the hills of Baguio" width="520" height="650" loading="lazy" decoding="async"><div class="cap"><span class="cat">Mountain city</span><strong>Baguio</strong><span class="loc">Benguet</span></div></li>
@@ -357,6 +355,9 @@ legend{padding:0;margin-bottom:10px}
       </ul>
       <ul class="set" aria-hidden="true"></ul>
     </div>
+  </div>
+  <div class="wrap">
+    <p class="credit">Casino photos via Wikimedia Commons: Solaire by Ramon FVelasquez (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a>), Okada Manila by 梅津拓哉 (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>), City of Dreams by Ray in Manila (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a>). Cropped. Other photos via Unsplash.</p>
   </div>
 </section>
 
