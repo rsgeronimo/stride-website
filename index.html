@@ -60,7 +60,8 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Company shuttle service" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Executive car service" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hiking tours" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Out-of-town trips" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Out-of-town trips" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Long-term corporate lease" } }
     ]
   }
 }
@@ -189,6 +190,17 @@ legend{padding:0;margin-bottom:10px}
 @media (max-width:560px){.services{grid-template-columns:minmax(0,1fr)}}
 
 
+/* corporate lease */
+.lease{padding-top:0}
+.lease-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,72px);border-radius:16px;background:radial-gradient(120% 120% at 90% 10%,#2A3430 0%,var(--ink) 60%);color:var(--white);overflow:hidden}
+.lease-panel .eyebrow{color:var(--lime)}
+.lease-panel h2.display{color:var(--white)}
+.lease-panel p.body{margin-top:18px;max-width:28em;color:rgba(247,247,244,.78)}
+.lease-panel .btn{margin-top:32px;background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.lease-panel .btn:hover{background:var(--white);border-color:var(--white)}
+.lease-panel figure{margin:0 -6% 0 0}
+.lease-panel figure img{width:100%;height:auto;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+@media (max-width:900px){.lease-panel{grid-template-columns:minmax(0,1fr)}.lease-panel figure{margin:8px 0 0}}
 .how{background:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(40px,5vw,72px);counter-reset:step}
 .steps li{counter-increment:step}
@@ -296,6 +308,7 @@ legend{padding:0;margin-bottom:10px}
             <label class="pick"><input type="checkbox" name="services" value="Executive car"><span>Executive car</span></label>
             <label class="pick"><input type="checkbox" name="services" value="Hiking tour"><span>Hiking tour</span></label>
             <label class="pick"><input type="checkbox" name="services" value="Out-of-town trip"><span>Out-of-town trip</span></label>
+            <label class="pick"><input type="checkbox" name="services" value="Corporate lease"><span>Corporate lease</span></label>
           </div>
         </fieldset>
         <div class="field field--full">
@@ -393,6 +406,20 @@ legend{padding:0;margin-bottom:10px}
         <p>Day trips and overnight journeys to destinations outside Metro Manila.</p>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="section lease" id="corporate-lease" aria-labelledby="lease-title">
+  <div class="wrap">
+    <div class="lease-panel reveal">
+      <div>
+        <p class="eyebrow">For companies</p>
+        <h2 id="lease-title" class="display">Long-term corporate lease</h2>
+        <p class="body">Lease an SUV for your company by the month or by the year. Use it as a staff shuttle, for client pick-ups or for executive travel.</p>
+        <a class="btn wa" href="https://wa.me/639999329836?text=Hello%20Stride%2C%20I%20would%20like%20to%20ask%20about%20a%20long-term%20corporate%20lease." target="_blank" rel="noopener"><svg class="ico" width="20" height="20" aria-hidden="true" focusable="false"><use href="#chat"/></svg>Ask about a lease</a>
+      </div>
+      <figure><img src="assets/van.webp" alt="White SUV used as a company shuttle" width="1152" height="500" loading="lazy" decoding="async"></figure>
+    </div>
   </div>
 </section>
 
